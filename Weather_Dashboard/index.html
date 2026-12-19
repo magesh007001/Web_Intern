@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Real-time weather dashboard using JavaScript and REST APIs">
+
+    <title>Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="weather-container">
+
+        <header class="header">
+            <h1>Weather Dashboard</h1>
+            <p>Check current weather conditions by city</p>
+        </header>
+
+        <section class="search-section">
+
+            <form id="weatherForm">
+
+                <label for="cityInput">
+                    Enter City Name
+                </label>
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="cityInput"
+                        name="city"
+                        placeholder="Example: Chennai"
+                        autocomplete="address-level2"
+                        required
+                    >
+
+                    <button type="submit" id="searchButton">
+                        Search
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <div
+            id="loading"
+            class="loading hidden"
+            aria-live="polite">
+            Loading weather...
+        </div>
+
+        <div
+            id="errorMessage"
+            class="error-message hidden"
+            role="alert">
+        </div>
+
+        <section
+            id="weatherCard"
+            class="weather-card hidden"
+            aria-live="polite">
+
+            <div class="location">
+
+                <h2 id="cityName">
+                    City
+                </h2>
+
+                <p id="countryName">
+                    Country
+                </p>
+
+            </div>
+
+            <div class="temperature">
+
+                <span id="temperature">
+                    --
+                </span>
+
+                <span>°C</span>
+
+            </div>
+
+            <p id="weatherDescription">
+                Weather condition
+            </p>
+
+            <div class="weather-details">
+
+                <div class="weather-item">
+
+                    <span class="icon">💧</span>
+
+                    <div>
+                        <p>Humidity</p>
+                        <strong id="humidity">
+                            --
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="weather-item">
+
+                    <span class="icon">💨</span>
+
+                    <div>
+                        <p>Wind Speed</p>
+                        <strong id="windSpeed">
+                            --
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="weather-item">
+
+                    <span class="icon">🌡️</span>
+
+                    <div>
+                        <p>Feels Like</p>
+                        <strong id="feelsLike">
+                            --
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="weather-item">
+
+                    <span class="icon">☁️</span>
+
+                    <div>
+                        <p>Cloud Cover</p>
+                        <strong id="cloudCover">
+                            --
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="updated-time" id="updatedTime">
+            </p>
+
+        </section>
+
+        <footer>
+            <p>
+                Weather data provided by Open-Meteo
+            </p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
